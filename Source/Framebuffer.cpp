@@ -61,3 +61,4 @@ SDL_Color Framebuffer::ToPixel(glm::vec3 color)
         255
     };
 }
+
