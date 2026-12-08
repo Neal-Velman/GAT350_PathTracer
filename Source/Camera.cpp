@@ -3,10 +3,6 @@
 
 Ray Camera::GetRay(const glm::vec2& uv) const
 {
-	// TODO: Set the ray origin.
-
-	// TODO: Calculate the ray direction.
-
 	Ray ray;
 
 	ray.m_origin = m_eye;
@@ -17,13 +13,6 @@ Ray Camera::GetRay(const glm::vec2& uv) const
 
 void Camera::CalculateViewport()
 {
-	// TODO: Calculate the viewport dimensions.
-
-	// TODO: Calculate the horizontal viewport vector.
-
-	// TODO: Calculate the vertical viewport vector.
-
-	// TODO: Calculate the lower-left viewport position.
 	float viewportHeight = 2.0f;
 	float viewportWidth = viewportHeight * m_aspectRatio;
 

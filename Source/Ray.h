@@ -13,3 +13,11 @@ struct Ray {
 	glm::vec3 m_origin;
 	glm::vec3 m_direction;
 };
+
+struct HitRecord
+{
+	glm::vec3 intersection;
+	glm::vec3 normal;
+	float ray;
+	glm::vec3 color;
+};

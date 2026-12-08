@@ -2,34 +2,23 @@
 #include "Framebuffer.h"
 #include "Camera.h"
 #include "Ray.h"
+#include "Scene.h"
+#include "Sphere.h"
+
 
 #include <cstdlib>
 
-glm::vec3 RayColor(const Ray& ray)
-{
-    // normalize ray direction
-    glm::vec3 direction = glm::normalize(ray.m_direction);
-
-    // remap the y direction from [-1, 1] to [0, 1]
-    // downward rays have smaller t values, while upward rays have larger t values
-    float t = (direction.y + 1.0f) * 0.5f;
-
-    // define the bottom and top colors of the sky gradient
-    glm::vec3 white{ 1.0f, 1.0f, 1.0f };
-    glm::vec3 blue{ 0.5f, 0.7f, 1.0f };
-
-    // linearly interpolate between white and blue using t.
-    return glm::mix(white, blue, t);
-}
-
 int main(int argc, char* argv[])
 {
-    constexpr int WIDTH = 800;
-    constexpr int HEIGHT = 600;
+    constexpr int WIDTH = 1600;
+    constexpr int HEIGHT = 1200;
+    constexpr float ASPECT_RATIO = (float)WIDTH / HEIGHT;
 
-    Camera camera((float)WIDTH / HEIGHT);
+    Camera camera(ASPECT_RATIO);
 
     Renderer renderer;
+
+    Scene scene;
 
     if (!renderer.Initialize("Path Tracer", WIDTH, HEIGHT))
     {
@@ -38,6 +27,11 @@ int main(int argc, char* argv[])
     }
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
+
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, glm::vec3{ 0, 1, 0 }));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3, 0, -5 }, 2.0f, glm::vec3{ 0, 0, 1 }));
+    scene.Render(framebuffer, camera, 8);
 
     bool quit = false;
 
@@ -58,38 +52,8 @@ int main(int argc, char* argv[])
         if (quit)
             break;
 
-        // Clear the framebuffer to black.
-        framebuffer.Clear();
-
-
-
-        // Generate randomly positioned white pixels.
-        for (int y = 0; y < HEIGHT; y++)
-        {
-            for (int x = 0; x < WIDTH; x++)
-            {
-                // convert pixels to normalized uv coordinates
-                float u = (x + 0.5f) / WIDTH;
-                float v = 1 - ((y + 0.5f) / HEIGHT);
-                glm::vec2 uv{ u, v };
-
-                // generate ray from camera through viewport
-                Ray ray = camera.GetRay(uv);
-
-                // get color from ray
-
-                glm::vec3 color = RayColor(ray);
-
-                // set the framebuffer pixel
-                framebuffer.SetPixel(x, y, color);
-            }
-        }
-
-
-        // Upload the pixel data to the SDL texture.
+        //framebuffer.Clear();
         framebuffer.Update();
-
-        // Display the framebuffer texture.
         renderer.Present(framebuffer.GetTexture());
     }
 
