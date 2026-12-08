@@ -10,8 +10,8 @@
 
 int main(int argc, char* argv[])
 {
-    constexpr int WIDTH = 1600;
-    constexpr int HEIGHT = 1200;
+    constexpr int WIDTH = 800;
+    constexpr int HEIGHT = 600;
     constexpr float ASPECT_RATIO = (float)WIDTH / HEIGHT;
 
     Camera camera(ASPECT_RATIO);
@@ -28,9 +28,9 @@ int main(int argc, char* argv[])
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, glm::vec3{ 0, 1, 0 }));
-    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3, 0, -5 }, 2.0f, glm::vec3{ 0, 0, 1 }));
+    //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
+    //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, glm::vec3{ 0, 1, 0 }));
+    //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3, 0, -5 }, 2.0f, glm::vec3{ 0, 0, 1 }));
     scene.Render(framebuffer, camera, 8);
 
     bool quit = false;
