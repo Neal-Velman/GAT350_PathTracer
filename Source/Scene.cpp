@@ -2,6 +2,7 @@
 #include "Framebuffer.h"
 #include "Camera.h"
 #include "Random.h"
+#include "Material.h"
 
 void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
 {
@@ -23,7 +24,7 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
                 Ray ray = camera.GetRay(uv);
 
                 // trace ray
-                color += Trace(ray);
+                color += Trace(ray, 5);
             }
 
             color /= (float)numSamples;
@@ -32,8 +33,11 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
     }
 }
 
-glm::vec3 Scene::Trace(const Ray& ray)
+glm::vec3 Scene::Trace(const Ray& ray, int depth)
 {
+    // out of bounces: no more light
+    if (depth <= 0) return glm::vec3{ 0 };
+
     HitRecord record;
     bool hit = false;
     float closest = std::numeric_limits<float>::infinity();
@@ -46,7 +50,19 @@ glm::vec3 Scene::Trace(const Ray& ray)
         }
     }
 
-    return (hit) ? record.color : GetSkyColor(ray);
+    // missed everything: the sky lights the ray
+    if (!hit) return GetSkyColor(ray);
+
+    glm::vec3 attenuation;
+    Ray scattered;
+    if (record.material->Scatter(ray, record, attenuation, scattered))
+    {
+        // keep the part of the bounced light this surface reflects
+        return attenuation * Trace(scattered, depth - 1);
+    }
+
+    // absorbed (or a light): no bounce
+    return record.material->GetEmission();
 }
 
 glm::vec3 Scene::GetSkyColor(const Ray& ray) const

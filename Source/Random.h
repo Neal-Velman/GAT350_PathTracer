@@ -31,4 +31,32 @@ namespace Random
             GetFloat(min, max)
         };
     }
+
+    // generate a random point inside a unit sphere
+    inline glm::vec3 InUnitSphere()
+    {
+        while (true)
+        {
+            glm::vec3 v = GetVector(-1.0f, 1.0f);
+
+            if (glm::dot(v, v) < 1.0f)
+            {
+                return v;
+            }
+        }
+    }
+
+    // generate a random unit vector
+    inline glm::vec3 OnUnitSphere()
+    {
+        while (true)
+        {
+            glm::vec3 v = InUnitSphere();
+
+            if (glm::dot(v, v) > 0.00000001f)
+            {
+                return glm::normalize(v);
+            }
+        }
+    }
 }

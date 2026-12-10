@@ -4,6 +4,8 @@
 #include "Ray.h"
 #include "Scene.h"
 #include "Sphere.h"
+#include "Plane.h"
+#include "Material.h"
 
 
 #include <cstdlib>
@@ -28,10 +30,26 @@ int main(int argc, char* argv[])
 
     Framebuffer framebuffer(renderer.GetRenderer(), WIDTH, HEIGHT);
 
+    // create materials
+    std::shared_ptr<Material> red_material = std::make_shared<Lambertian>(glm::vec3{ 1, 0, 0 });
+    std::shared_ptr<Material> green_material = std::make_shared<Lambertian>(glm::vec3{ 0, 1, 0 });
+    std::shared_ptr<Material> blue_material = std::make_shared<Lambertian>(glm::vec3{ 0, 0, 1 });
+    std::shared_ptr<Material> metal_material = std::make_shared<Metal>(glm::vec3{ 1, 1, 1 }, 0.1f);
+    std::shared_ptr<Material> metal_material_fuzzy = std::make_shared<Metal>(glm::vec3{ 1, 1, 1 }, 0.9f);
+    std::shared_ptr<Material> white_material = std::make_shared<Lambertian>(glm::vec3{ 1, 1, 1 });
+
+    // add scene objects
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, metal_material));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -2, 0, -7 }, 1.0f, red_material));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 2, 0, -3 }, 1.0f, blue_material));
+    scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 2, -5, }, 1.0f, metal_material));
+    scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0, }, glm::vec3{ 0, 1, 0 }, white_material));
+
     //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 0, 0, -5 }, 1.0f, glm::vec3{ 1, 0, 0 }));
     //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ 1, 0, -4 }, 1.0f, glm::vec3{ 0, 1, 0 }));
     //scene.AddObject(std::make_unique<Sphere>(glm::vec3{ -3, 0, -5 }, 2.0f, glm::vec3{ 0, 0, 1 }));
-    scene.Render(framebuffer, camera, 8);
+    //scene.AddObject(std::make_unique<Plane>(glm::vec3{ 0, -1, 0 }, glm::vec3{ 0, 1, 0 }, glm::vec3{ 0.5f }));
+    scene.Render(framebuffer, camera, 200);
 
     bool quit = false;
 

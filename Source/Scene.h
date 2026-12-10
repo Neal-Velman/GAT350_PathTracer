@@ -17,8 +17,14 @@ public:
     void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples = 1);
     void AddObject(std::unique_ptr<Object> object);
 
+    void SetSkyColor(const glm::vec3& skyTop, const glm::vec3& skyBottom)
+    {
+        m_skyTop = skyTop;
+        m_skyBottom = skyBottom;
+    }
+
 private:
-    glm::vec3 Trace(const Ray& ray);
+    glm::vec3 Trace(const Ray& ray, int depth);
 
 private:
     glm::vec3 GetSkyColor(const Ray& ray) const;

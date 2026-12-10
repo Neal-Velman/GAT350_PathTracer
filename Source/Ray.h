@@ -1,5 +1,6 @@
 #pragma once
 #include <glm/glm.hpp>
+#include <memory>
 struct Ray {
 	Ray() = default;
 	Ray(const glm::vec3& origin, const glm::vec3& direction) : m_origin{ origin }, m_direction{ direction } {}
@@ -13,11 +14,11 @@ struct Ray {
 	glm::vec3 m_origin;
 	glm::vec3 m_direction;
 };
-
+class Material;
 struct HitRecord
 {
 	glm::vec3 intersection;
 	glm::vec3 normal;
 	float ray;
-	glm::vec3 color;
+	std::shared_ptr<Material> material;
 };
