@@ -4,7 +4,9 @@
 #include "Random.h"
 #include "Material.h"
 
-void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
+#include <iostream>
+
+void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples, int numRays)
 {
     numSamples = glm::max<size_t>(1, numSamples);
 
@@ -24,12 +26,13 @@ void Scene::Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples)
                 Ray ray = camera.GetRay(uv);
 
                 // trace ray
-                color += Trace(ray, 5);
+                color += Trace(ray, numRays);
             }
 
             color /= (float)numSamples;
             framebuffer.SetPixel(x, y, color);
         }
+        std::cout << "y: " << y << std::endl;
     }
 }
 

@@ -14,7 +14,7 @@ class Scene
 public:
     Scene() = default;
 
-    void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples = 1);
+    void Render(Framebuffer& framebuffer, Camera& camera, size_t numSamples = 1, int numRays = 5);
     void AddObject(std::unique_ptr<Object> object);
 
     void SetSkyColor(const glm::vec3& skyTop, const glm::vec3& skyBottom)
